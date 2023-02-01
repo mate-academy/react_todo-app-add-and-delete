@@ -36,8 +36,8 @@
     "typescript": "^4.6.3"
   },
   "scripts": {
-    "start": "mate-scripts start -l",
-    "build": "mate-scripts build",
+    "start": "node init && mate-scripts start -l",
+    "build": "node init && mate-scripts build",
     "test": "mate-scripts test -l",
     "lint-js": "mate-scripts lint -j",
     "lint-css": "mate-scripts lint -s",
