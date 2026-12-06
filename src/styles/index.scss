@@ -20,6 +20,37 @@ body {
   pointer-events: none;
 }
 
-@import "./todoapp";
-@import "./todo";
-@import "./filter";
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader__container {
+  height: 140px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.todoapp__empty {
+  text-align: center;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@import './todoapp';
+@import './todo';
+@import './filter';
