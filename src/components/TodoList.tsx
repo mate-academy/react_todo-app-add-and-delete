@@ -5,9 +5,15 @@ type Props = {
   todos: Todo[];
   onDelete: (todoId: number) => void;
   isDeleting: (todoId: number) => boolean;
+  tempTodo: Todo | null;
 };
 
-export default function TodoList({ todos, onDelete, isDeleting }: Props) {
+export default function TodoList({
+  todos,
+  onDelete,
+  isDeleting,
+  tempTodo,
+}: Props) {
   return (
     <section className="todoapp__main" data-cy="TodoList">
       {todos.map(todo => (
@@ -18,6 +24,8 @@ export default function TodoList({ todos, onDelete, isDeleting }: Props) {
           onDelete={onDelete}
         />
       ))}
+
+      {tempTodo && <TodoItem todo={tempTodo} isLoading={true} />}
     </section>
   );
 }

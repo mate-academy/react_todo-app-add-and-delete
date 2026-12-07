@@ -8,7 +8,6 @@ import { Filter } from './types/Filter';
 import classNames from 'classnames';
 import ErrorNotification from './components/ErrorNotification';
 import TodoList from './components/TodoList';
-import TodoItem from './components/TodoItem';
 import TodoFooter from './components/TodoFooter';
 import NewTodo from './components/NewTodo';
 
@@ -17,6 +16,7 @@ const errorMessages = {
   ADD_TODO: 'Unable to add a todo',
   DELETE_TODO: 'Unable to delete a todo',
   UPDATE_TODO: 'Unable to update a todo',
+  EMPTY_TITLE: 'Title should not be empty',
 };
 
 export const App: React.FC = () => {
@@ -85,7 +85,7 @@ export const App: React.FC = () => {
     event.preventDefault();
 
     if (trimmedTitle.length === 0) {
-      setErrorMessage('Title should not be empty');
+      setErrorMessage(errorMessages.EMPTY_TITLE);
 
       return;
     }
@@ -186,25 +186,22 @@ export const App: React.FC = () => {
           />
         </header>
 
-        {hasTodos && (
-          <>
-            <TodoList
-              todos={visibleTodos}
-              onDelete={handleDelete}
-              isDeleting={todoId => deletingTodoIds.includes(todoId)}
-            />
-
-            <TodoFooter
-              itemsLeft={itemsLeft}
-              setFilter={setFilter}
-              filter={filter}
-              completedCount={completedCount}
-              onClearCompleted={handleClearCompleted}
-            />
-          </>
+        {(hasTodos || tempTodo) && (
+          <TodoList
+            todos={visibleTodos}
+            onDelete={handleDelete}
+            isDeleting={todoId => deletingTodoIds.includes(todoId)}
+            tempTodo={tempTodo}
+          />
         )}
-        {tempTodo && (
-          <TodoItem todo={tempTodo} isLoading={true} onDelete={handleDelete} />
+        {hasTodos && (
+          <TodoFooter
+            itemsLeft={itemsLeft}
+            onFilterChange={setFilter}
+            filter={filter}
+            completedCount={completedCount}
+            onClearCompleted={handleClearCompleted}
+          />
         )}
       </div>
 

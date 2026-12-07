@@ -5,14 +5,14 @@ type Props = {
   itemsLeft: number;
   completedCount: number;
   filter: Filter;
-  setFilter: (filter: Filter) => void;
+  onFilterChange: (filter: Filter) => void;
   onClearCompleted: () => void;
 };
 
 export default function TodoFooter({
   itemsLeft,
   filter,
-  setFilter,
+  onFilterChange,
   completedCount,
   onClearCompleted,
 }: Props) {
@@ -21,7 +21,7 @@ export default function TodoFooter({
       <span className="todo-count" data-cy="TodosCounter">
         {itemsLeft} items left
       </span>
-      <TodoFilter filter={filter} onFilterChange={setFilter} />
+      <TodoFilter filter={filter} onFilterChange={onFilterChange} />
       <button
         type="button"
         className="todoapp__clear-completed"

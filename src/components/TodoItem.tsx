@@ -5,7 +5,7 @@ import type { Todo } from '../types/Todo';
 type Props = {
   todo: Todo;
   isLoading: boolean;
-  onDelete: (todoId: number) => void;
+  onDelete?: (todoId: number) => void;
 };
 
 export default function TodoItem({ todo, isLoading, onDelete }: Props) {
@@ -29,14 +29,16 @@ export default function TodoItem({ todo, isLoading, onDelete }: Props) {
         {todo.title}
       </span>
 
-      <button
-        type="button"
-        className="todo__remove"
-        data-cy="TodoDelete"
-        onClick={() => onDelete(todo.id)}
-      >
-        ×
-      </button>
+      {onDelete && (
+        <button
+          type="button"
+          className="todo__remove"
+          data-cy="TodoDelete"
+          onClick={() => onDelete(todo.id)}
+        >
+          ×
+        </button>
+      )}
 
       <div
         data-cy="TodoLoader"
