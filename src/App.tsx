@@ -2,12 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Todo } from './types/Todo';
 import { Filter } from './types/Filter';
 import { getFilterFromHash } from './utils/filter';
-import {
-  addTodo,
-  deleteTodo,
-  getTodos,
-  USER_ID,
-} from './api/todos';
+import { addTodo, deleteTodo, getTodos, USER_ID } from './api/todos';
 import { TodoList } from './components/TodoList';
 import { TodoItem } from './components/TodoItem';
 import { Footer } from './components/Footer';
@@ -70,6 +65,7 @@ export const App: React.FC = () => {
 
     if (!title) {
       showError('Title should not be empty');
+
       return;
     }
 
@@ -90,13 +86,13 @@ export const App: React.FC = () => {
     } catch {
       showError('Unable to add a todo');
     } finally {
-    setTempTodo(null);
-    setIsAdding(false);
+      setTempTodo(null);
+      setIsAdding(false);
 
-    setTimeout(() => {
-      newTodoInput.current?.focus();
-    }, 0);
-  }
+      setTimeout(() => {
+        newTodoInput.current?.focus();
+      }, 0);
+    }
   };
 
   const handleDelete = async (todoId: number) => {
@@ -105,15 +101,11 @@ export const App: React.FC = () => {
     try {
       await deleteTodo(todoId);
 
-      setTodos(currentTodos =>
-        currentTodos.filter(todo => todo.id !== todoId),
-      );
+      setTodos(currentTodos => currentTodos.filter(todo => todo.id !== todoId));
     } catch {
       showError('Unable to delete a todo');
     } finally {
-      setDeletingTodoIds(currentIds =>
-        currentIds.filter(id => id !== todoId),
-      );
+      setDeletingTodoIds(currentIds => currentIds.filter(id => id !== todoId));
 
       setTimeout(() => {
         newTodoInput.current?.focus();
@@ -144,9 +136,7 @@ export const App: React.FC = () => {
     const hasErrors = results.some(result => result.status === 'rejected');
 
     setTodos(currentTodos =>
-      currentTodos.filter(
-        todo => !successfullyDeletedIds.includes(todo.id),
-      ),
+      currentTodos.filter(todo => !successfullyDeletedIds.includes(todo.id)),
     );
 
     setDeletingTodoIds(currentIds =>
@@ -212,12 +202,7 @@ export const App: React.FC = () => {
               onDelete={handleDelete}
             />
 
-            {tempTodo && (
-              <TodoItem
-                todo={tempTodo}
-                isLoading
-              />
-            )}
+            {tempTodo && <TodoItem todo={tempTodo} isLoading />}
 
             {todos.length > 0 && (
               <Footer
