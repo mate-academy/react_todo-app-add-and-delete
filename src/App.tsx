@@ -24,12 +24,19 @@ export const App: React.FC = () => {
 
   const newTodoInput = useRef<HTMLInputElement>(null);
 
+  const errorTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const showError = (message: string) => {
+    if (errorTimeout.current) {
+      clearTimeout(errorTimeout.current);
+    }
+
     setError(message);
     setErrorHidden(false);
 
-    window.setTimeout(() => {
+    errorTimeout.current = setTimeout(() => {
       setErrorHidden(true);
+      errorTimeout.current = null;
     }, 3000);
   };
 
@@ -55,6 +62,14 @@ export const App: React.FC = () => {
 
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (errorTimeout.current) {
+        clearTimeout(errorTimeout.current);
+      }
     };
   }, []);
 
