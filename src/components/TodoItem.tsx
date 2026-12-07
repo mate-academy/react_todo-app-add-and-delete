@@ -1,44 +1,58 @@
 import React from 'react';
-import cn from 'classnames';
+import classNames from 'classnames';
 import { Todo } from '../types/Todo';
 
 type Props = {
   todo: Todo;
+  isLoading?: boolean;
+  onDelete?: (todoId: number) => void;
 };
 
-export const TodoItem: React.FC<Props> = ({ todo }) => {
+export const TodoItem: React.FC<Props> = ({
+  todo,
+  isLoading = false,
+  onDelete,
+}) => {
   return (
     <div
-      data-cy="Todo"
-      className={cn('todo', {
+      className={classNames('todo', {
         completed: todo.completed,
       })}
+      data-cy="Todo"
     >
-      <div className="todo__status-label">
+      <label className="todo__status-label">
         <input
-          data-cy="TodoStatus"
           type="checkbox"
           className="todo__status"
-          aria-label={`Mark ${todo.title} as completed`}
           checked={todo.completed}
           readOnly
+          aria-label="Todo status"
+          data-cy="TodoStatus"
         />
-      </div>
+      </label>
 
-      <span data-cy="TodoTitle" className="todo__title">
+      <span className="todo__title" data-cy="TodoTitle">
         {todo.title}
       </span>
 
-      <button
-        type="button"
-        className="todo__remove"
-        data-cy="TodoDelete"
-        disabled
-      >
-        ×
-      </button>
+      {onDelete && (
+        <button
+          type="button"
+          className="todo__remove"
+          onClick={() => onDelete(todo.id)}
+          aria-label="Delete todo"
+          data-cy="TodoDelete"
+        >
+          ×
+        </button>
+      )}
 
-      <div data-cy="TodoLoader" className="modal overlay">
+      <div
+        className={classNames('modal overlay', {
+          'is-active': isLoading,
+        })}
+        data-cy="TodoLoader"
+      >
         <div className="modal-background has-background-white-ter" />
         <div className="loader" />
       </div>

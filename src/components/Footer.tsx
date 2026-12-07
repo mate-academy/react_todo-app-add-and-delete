@@ -1,3 +1,4 @@
+
 import React from 'react';
 import cn from 'classnames';
 import { Filter } from '../types/Filter';
@@ -7,12 +8,14 @@ type Props = {
   activeTodosCount: number;
   completedTodosCount: number;
   filter: Filter;
+  onClearCompleted: () => void;
 };
 
 export const Footer: React.FC<Props> = ({
   activeTodosCount,
   completedTodosCount,
   filter,
+  onClearCompleted,
 }) => {
   return (
     <footer className="todoapp__footer" data-cy="Footer">
@@ -57,6 +60,7 @@ export const Footer: React.FC<Props> = ({
         className="todoapp__clear-completed"
         data-cy="ClearCompletedButton"
         disabled={completedTodosCount === 0}
+        onClick={onClearCompleted}
       >
         Clear completed
       </button>
