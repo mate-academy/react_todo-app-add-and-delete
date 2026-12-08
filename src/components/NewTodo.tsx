@@ -2,7 +2,7 @@ import React from 'react';
 
 type Props = {
   title: string;
-  onChange: (title: string) => void;
+  onChange: (value: string) => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   disabled: boolean;
   inputRef: React.RefObject<HTMLInputElement>;

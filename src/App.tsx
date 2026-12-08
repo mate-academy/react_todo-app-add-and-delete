@@ -8,6 +8,7 @@ import { TodoItem } from './components/TodoItem';
 import { Footer } from './components/Footer';
 import { ErrorNotification } from './components/ErrorNotification';
 import { UserWarning } from './UserWarning';
+import { NewTodo } from './components/NewTodo';
 
 export const App: React.FC = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -193,18 +194,13 @@ export const App: React.FC = () => {
 
       <div className="todoapp__content">
         <header className="todoapp__header">
-          <form onSubmit={handleSubmit}>
-            <input
-              ref={newTodoInput}
-              type="text"
-              className="todoapp__new-todo"
-              placeholder="What needs to be done?"
-              value={newTodoTitle}
-              onChange={event => setNewTodoTitle(event.target.value)}
-              disabled={isAdding}
-              data-cy="NewTodoField"
-            />
-          </form>
+          <NewTodo
+            title={newTodoTitle}
+            onChange={setNewTodoTitle}
+            onSubmit={handleSubmit}
+            disabled={isAdding}
+            inputRef={newTodoInput}
+          />
         </header>
 
         {loading ? (
