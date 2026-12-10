@@ -85,6 +85,7 @@ export const App: React.FC = () => {
       return;
     }
 
+    setErrorHidden(true);
     setIsAdding(true);
 
     setTempTodo({
