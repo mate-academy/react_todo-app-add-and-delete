@@ -3,7 +3,6 @@ import { Todo } from '../types/Todo';
 import classNames from 'classnames';
 import { deleteTodo } from '../api/todos';
 
-
 type Props = {
   todo: Todo;
   todos: Todo[];
@@ -21,7 +20,6 @@ export const TodoItem: React.FC<Props> = ({
   setErrorMessage,
   setDeleteFinished,
 }) => {
-
   const [isDeleting, setIsDeleting] = useState(false);
 
   return (
@@ -49,13 +47,13 @@ export const TodoItem: React.FC<Props> = ({
         type="button"
         className="todo__remove"
         data-cy="TodoDelete"
-        onClick={ async () => {
+        onClick={async () => {
           setDeleteFinished(false);
           setIsDeleting(true);
           try {
-          await deleteTodo(todo.id);
-          setTodos(todos.filter(t => t.id !== todo.id))
-          } catch(error) {
+            await deleteTodo(todo.id);
+            setTodos(todos.filter(t => t.id !== todo.id));
+          } catch (error) {
             setErrorMessage('Unable to delete a todo');
           } finally {
             setIsDeleting(false);
@@ -67,9 +65,10 @@ export const TodoItem: React.FC<Props> = ({
       </button>
 
       {/* 'is-active' class puts this modal on top of the todo */}
-      <div data-cy="TodoLoader"
+      <div
+        data-cy="TodoLoader"
         className={classNames('modal overlay', {
-          'is-active': isTemp || isDeleting
+          'is-active': isTemp || isDeleting,
         })}
       >
         <div className={'modal-background has-background-white-ter'} />

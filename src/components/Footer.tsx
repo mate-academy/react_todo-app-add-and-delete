@@ -20,7 +20,6 @@ export const Footer: React.FC<Props> = ({
   setErrorMessage,
   setDeleteFinished,
 }) => {
-
   return (
     <>
       {todos.length > 0 && (
@@ -71,36 +70,38 @@ export const Footer: React.FC<Props> = ({
             className="todoapp__clear-completed"
             data-cy="ClearCompletedButton"
             disabled={!todos.some(todo => todo.completed)}
-            onClick={
-              async () => {
-                setDeleteFinished(false);
-                try {
-                  const result = await Promise.allSettled(todos
+            onClick={async () => {
+              setDeleteFinished(false);
+              try {
+                const result = await Promise.allSettled(
+                  todos
                     .filter(todo => todo.completed)
-                    .map(todo => deleteTodo(todo.id)))
+                    .map(todo => deleteTodo(todo.id)),
+                );
 
-                  const hasError = result
-                    .some(item => item.status === 'rejected')
+                const hasError = result.some(
+                  item => item.status === 'rejected',
+                );
 
-                  const completedTodos = todos.filter(todo => todo.completed);
+                const completedTodos = todos.filter(todo => todo.completed);
 
-                  const deletedIds = completedTodos
-                    .filter((_, index) => {
-                      return result[index].status === 'fulfilled';
-                    })
-                    .map(todo => todo.id);
+                const deletedIds = completedTodos
+                  .filter((_, index) => {
+                    return result[index].status === 'fulfilled';
+                  })
+                  .map(todo => todo.id);
 
-                  if (hasError) {
-                    setErrorMessage('Unable to delete a todo');
-                  }
-                  setTodos(todos.filter(todo => !deletedIds.includes(todo.id)))
-
-                } catch (error) {
+                if (hasError) {
                   setErrorMessage('Unable to delete a todo');
-                } finally {
-                  setDeleteFinished(true);
                 }
-              }}
+
+                setTodos(todos.filter(todo => !deletedIds.includes(todo.id)));
+              } catch (error) {
+                setErrorMessage('Unable to delete a todo');
+              } finally {
+                setDeleteFinished(true);
+              }
+            }}
           >
             Clear completed
           </button>

@@ -27,7 +27,6 @@ export const Header: React.FC<Props> = ({
   setTempTodo,
   deleteFinished,
 }) => {
-
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -36,7 +35,7 @@ export const Header: React.FC<Props> = ({
     }
   }, [isAdding]);
 
-   useEffect(() => {
+  useEffect(() => {
     if (deleteFinished) {
       inputRef.current?.focus();
     }
@@ -54,6 +53,7 @@ export const Header: React.FC<Props> = ({
           data-cy="ToggleAllButton"
           onClick={() => {
             const allCompleted = todos.every(todo => todo.completed);
+
             setTodos(
               todos.map(todo => ({
                 ...todo,
@@ -69,17 +69,18 @@ export const Header: React.FC<Props> = ({
           e.preventDefault();
 
           if (!newTodo.trim()) {
-            setErrorMessage('Title should not be empty')
+            setErrorMessage('Title should not be empty');
+
             return;
           }
 
-          setIsAdding(true)
+          setIsAdding(true);
           setTempTodo({
             id: 0,
             userId: USER_ID,
             title: newTodo.trim(),
             completed: false,
-          })
+          });
 
           try {
             const createdTodo = await sendTodo({
@@ -88,20 +89,15 @@ export const Header: React.FC<Props> = ({
               completed: false,
             });
 
-            setTodos([
-              ...todos,
-              createdTodo
-            ]);
+            setTodos([...todos, createdTodo]);
 
             setNewTodo('');
-
           } catch (error) {
             setErrorMessage('Unable to add a todo');
           } finally {
             setIsAdding(false);
             setTempTodo(null);
           }
-
         }}
       >
         <input

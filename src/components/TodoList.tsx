@@ -52,7 +52,6 @@ export const TodoList: React.FC<Props> = ({
           setDeleteFinished={setDeleteFinished}
         />
       )}
-
     </section>
   );
 };
