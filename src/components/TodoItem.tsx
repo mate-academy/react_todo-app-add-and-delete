@@ -54,6 +54,28 @@ export const TodoItem: React.FC<Props> = ({
     setCurrentTitle(e.target.value);
   };
 
+  const handleChangeTodoComplete = (e: React.ChangeEvent<HTMLInputElement>) => {
+    updateTodos({ completed: e.target.checked }, todo.id)
+      .then(todoServer => {
+        handleUpdateComplete(todoServer);
+      })
+      .catch(() => {
+        handleCompleteErrors();
+      });
+  };
+
+  const handleEnterEdit = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleUpdatePost();
+    }
+  };
+
+  const handleDeleteByButton = () => {
+    onDelete(todo.id);
+    handleClearLoad();
+    setDeleteId(todo.id);
+  };
+
   return (
     <div
       key={todo.id}
@@ -68,15 +90,7 @@ export const TodoItem: React.FC<Props> = ({
           type="checkbox"
           className="todo__status"
           checked={todo.completed}
-          onChange={e => {
-            updateTodos({ completed: e.target.checked }, todo.id)
-              .then(todoServer => {
-                handleUpdateComplete(todoServer);
-              })
-              .catch(() => {
-                handleCompleteErrors();
-              });
-          }}
+          onChange={handleChangeTodoComplete}
         />
       </label>
 
@@ -90,11 +104,7 @@ export const TodoItem: React.FC<Props> = ({
             value={currentTitle}
             onChange={handleChangeTitle}
             onBlur={() => handleUpdatePost()}
-            onKeyUp={e => {
-              if (e.key === 'Enter') {
-                handleUpdatePost();
-              }
-            }}
+            onKeyUp={handleEnterEdit}
           />
         </form>
       ) : (
@@ -113,11 +123,7 @@ export const TodoItem: React.FC<Props> = ({
             type="button"
             className="todo__remove"
             data-cy="TodoDelete"
-            onClick={() => {
-              onDelete(todo.id);
-              handleClearLoad();
-              setDeleteId(todo.id);
-            }}
+            onClick={handleDeleteByButton}
           >
             ×
           </button>

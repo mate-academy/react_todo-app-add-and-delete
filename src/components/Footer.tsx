@@ -20,6 +20,18 @@ export const Footer: React.FC<Props> = ({
   const [numOfSelected, setNumOfSelected] = useState(0);
   const hasCompletedTodos = todos.some(todo => todo.completed);
 
+  const filters = ['All', 'Active', 'Completed'];
+
+  const onClickFilterAll = (index: number, name: string) => {
+    setNumOfSelected(index);
+    handleFilter(name);
+  };
+
+  const onClickClearAllCompleted = () => {
+    handleLoading();
+    handleClearCompletedTodo();
+  };
+
   return (
     <footer className="todoapp__footer" data-cy="Footer">
       <span className="todo-count" data-cy="TodosCounter">
@@ -27,47 +39,21 @@ export const Footer: React.FC<Props> = ({
       </span>
       {/* Active link should have the 'selected' class */}
       <nav className="filter" data-cy="Filter">
-        <a
-          href="#/"
-          className={cn('filter__link', {
-            selected: numOfSelected === 0,
-          })}
-          data-cy="FilterLinkAll"
-          onClick={() => {
-            setNumOfSelected(0);
-            handleFilter('all');
-          }}
-        >
-          All
-        </a>
-
-        <a
-          href="#/active"
-          className={cn('filter__link', {
-            selected: numOfSelected === 1,
-          })}
-          data-cy="FilterLinkActive"
-          onClick={() => {
-            setNumOfSelected(1);
-            handleFilter('active');
-          }}
-        >
-          Active
-        </a>
-
-        <a
-          href="#/completed"
-          className={cn('filter__link', {
-            selected: numOfSelected === 2,
-          })}
-          data-cy="FilterLinkCompleted"
-          onClick={() => {
-            setNumOfSelected(2);
-            handleFilter('completed');
-          }}
-        >
-          Completed
-        </a>
+        {filters.map((filter, index) => {
+          return (
+            <a
+              key={index}
+              href="#/"
+              className={cn('filter__link', {
+                selected: numOfSelected === index,
+              })}
+              data-cy={`FilterLink${filter}`}
+              onClick={() => onClickFilterAll(index, filter.toLowerCase())}
+            >
+              {filter}
+            </a>
+          );
+        })}
       </nav>
       {/* this button should be disabled if there are no completed todos */}
       <button
@@ -75,10 +61,7 @@ export const Footer: React.FC<Props> = ({
         className="todoapp__clear-completed"
         data-cy="ClearCompletedButton"
         disabled={!hasCompletedTodos}
-        onClick={() => {
-          handleLoading();
-          handleClearCompletedTodo();
-        }}
+        onClick={onClickClearAllCompleted}
       >
         Clear completed
       </button>
