@@ -8,7 +8,12 @@ type Props = {
   onClearCompleted: () => void;
 };
 
-export const Footer = ({ todos, status, setStatus, onClearCompleted }: Props) => {
+export const Footer = ({
+  todos,
+  status,
+  setStatus,
+  onClearCompleted,
+}: Props) => {
   const filters = [
     { status: Status.All, label: 'All', href: '#/' },
     { status: Status.Active, label: 'Active', href: '#/active' },
@@ -29,7 +34,7 @@ export const Footer = ({ todos, status, setStatus, onClearCompleted }: Props) =>
             href={href}
             className={`filter__link ${status === filterStatus ? 'selected' : ''}`}
             data-cy={`FilterLink${label}`}
-            onClick={(event) => {
+            onClick={event => {
               event.preventDefault();
               setStatus(filterStatus);
             }}

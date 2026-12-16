@@ -8,7 +8,12 @@ type Props = {
   loadingTodosIds: number[];
 };
 
-export const TodoList = ({ todos, onDelete, tempTodo, loadingTodosIds }: Props) => {
+export const TodoList = ({
+  todos,
+  onDelete,
+  tempTodo,
+  loadingTodosIds,
+}: Props) => {
   return (
     <section className="todoapp__main" data-cy="TodoList">
       {todos.map(todo => (
@@ -42,7 +47,14 @@ export const TodoList = ({ todos, onDelete, tempTodo, loadingTodosIds }: Props) 
           </button>
 
           {/* overlay will cover the todo while it is being deleted or updated */}
-          <div data-cy="TodoLoader" className={loadingTodosIds.includes(todo.id) ? 'modal overlay is-active' : 'modal overlay'}>
+          <div
+            data-cy="TodoLoader"
+            className={
+              loadingTodosIds.includes(todo.id)
+                ? 'modal overlay is-active'
+                : 'modal overlay'
+            }
+          >
             <div className="modal-background has-background-white-ter" />
             <div className="loader" />
           </div>
@@ -67,7 +79,7 @@ export const TodoList = ({ todos, onDelete, tempTodo, loadingTodosIds }: Props) 
           <span data-cy="TodoTitle" className="todo__title">
             {tempTodo.title}
           </span>
-          <div data-cy="TodoLoader" className='modal overlay is-active'>
+          <div data-cy="TodoLoader" className="modal overlay is-active">
             <div className="modal-background has-background-white-ter" />
             <div className="loader" />
           </div>

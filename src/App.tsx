@@ -65,7 +65,12 @@ export const App: React.FC = () => {
       return Promise.reject();
     }
 
-    setTempTodo({ id: 0, userId: USER_ID, title: trimmedTitle, completed: false });
+    setTempTodo({
+      id: 0,
+      userId: USER_ID,
+      title: trimmedTitle,
+      completed: false,
+    });
 
     return addTodo({ userId: USER_ID, title: trimmedTitle, completed: false })
       .then(newTodo => {
@@ -97,10 +102,8 @@ export const App: React.FC = () => {
   };
 
   const handleClearCompleted = () => {
-    todos
-      .filter(todo => todo.completed)
-      .forEach(todo => handleDelete(todo.id));
-  }
+    todos.filter(todo => todo.completed).forEach(todo => handleDelete(todo.id));
+  };
 
   if (!USER_ID) {
     return <UserWarning />;
@@ -111,17 +114,28 @@ export const App: React.FC = () => {
       <h1 className="todoapp__title">todos</h1>
 
       <div className="todoapp__content">
-        <Header onAdd={handleAdd} isAdding={tempTodo !== null} isDeleting={loadingTodosIds.length > 0}/>
+        <Header
+          onAdd={handleAdd}
+          isAdding={tempTodo !== null}
+          isDeleting={loadingTodosIds.length > 0}
+        />
 
         {todos.length > 0 && (
-          <TodoList todos={visibleTodos} onDelete={handleDelete} tempTodo={tempTodo} loadingTodosIds={loadingTodosIds} />
+          <TodoList
+            todos={visibleTodos}
+            onDelete={handleDelete}
+            tempTodo={tempTodo}
+            loadingTodosIds={loadingTodosIds}
+          />
         )}
 
         {todos.length > 0 && (
-          <Footer todos={todos}
-          status={status}
-          setStatus={setStatus}
-          onClearCompleted={handleClearCompleted}/>
+          <Footer
+            todos={todos}
+            status={status}
+            setStatus={setStatus}
+            onClearCompleted={handleClearCompleted}
+          />
         )}
 
         <ErrorNotification
