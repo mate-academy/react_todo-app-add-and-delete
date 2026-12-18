@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 export enum ErrorMessage {
   None = '',
   Load = 'Unable to load todos',

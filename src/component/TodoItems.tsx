@@ -1,5 +1,3 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
-/* eslint-disable jsx-a11y/control-has-associated-label */
 import React, { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { Todo } from '../types/Todo';
@@ -88,7 +86,7 @@ export const TodoItem: React.FC<Props> = ({
       data-cy="Todo"
       className={classNames('todo', { completed: todo.completed })}
     >
-      <label className="todo__status-label" htmlFor={`todo-status-${todo.id}`}>
+      <label className="todoapp__toggle-all-lable">
         <input
           id={`todo-status-${todo.id}`}
           data-cy="TodoStatus"
@@ -96,6 +94,7 @@ export const TodoItem: React.FC<Props> = ({
           className="todo__status"
           checked={todo.completed}
           onChange={() => onToggle(todo)}
+          aria-label={`Mark "${todo.title}" as ${todo.completed} ? 'active : 'completed`}
         />
       </label>
 

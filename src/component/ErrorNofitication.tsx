@@ -1,7 +1,6 @@
-/* eslint-disable prettier/prettier */
-import React from "react";
-import classNames from "classnames";
-import { ErrorMessage } from "../types/ErrorMessage";
+import React from 'react';
+import classNames from 'classnames';
+import { ErrorMessage } from '../types/ErrorMessage';
 
 type Props = {
   errorMessage: ErrorMessage;
@@ -13,14 +12,14 @@ export const ErrorNotification: React.FC<Props> = ({
   onClose,
 }) => (
   <div
-    data-cy='ErrorNotification'
+    data-cy="ErrorNotification"
     className={classNames(
       'notification is-danger is-light has-text-weight-normal',
       { hidden: !errorMessage },
     )}
   >
     <button
-      data-cy='HideErrorButton'
+      data-cy="HideErrorButton"
       type="button"
       className="delete"
       onClick={onClose}

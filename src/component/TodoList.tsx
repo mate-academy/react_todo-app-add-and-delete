@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import React from 'react';
 import { Todo } from '../types/Todo';
 import { TodoItem } from './TodoItems';

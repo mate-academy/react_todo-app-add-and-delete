@@ -1,6 +1,5 @@
-/* eslint-disable prettier/prettier */
-import React from "react";
-import classNames from "classnames";
+import React from 'react';
+import classNames from 'classnames';
 
 type Props = {
   hasTodos: boolean;
@@ -21,18 +20,14 @@ export const Header: React.FC<Props> = ({
   inputRef,
   onTitleChange,
   onSubmit,
-  onToggleAll
+  onToggleAll,
 }) => (
   <header className="todoapp__header">
     {hasTodos && (
       <button
         type="button"
-        className={classNames('todoapp__toggle-all',
-          {
-            active: allCompleted
-
-          })}
-        data-cy='ToggleAllButton'
+        className={classNames('todoapp__toggle-all', { active: allCompleted })}
+        data-cy="ToggleAllButton"
         onClick={onToggleAll}
       />
     )}
@@ -49,5 +44,5 @@ export const Header: React.FC<Props> = ({
         onChange={event => onTitleChange(event.target.value)}
       />
     </form>
-  </header >
+  </header>
 );
