@@ -21,7 +21,6 @@ export const TodoItem: React.FC<Props> = ({
   const [editedTitle, setEditedTitle] = useState(todo.title);
 
   const inputRef = useRef<HTMLInputElement>(null);
-  // prevents a second save (e.g. blur after Escape)
   const skipSave = useRef(false);
 
   useEffect(() => {
@@ -56,7 +55,6 @@ export const TodoItem: React.FC<Props> = ({
     }
 
     if (!trimmedTitle) {
-      // the same as the `×` button; on error we stay in the edit mode
       onDelete(todo.id);
 
       return;
