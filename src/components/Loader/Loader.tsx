@@ -7,27 +7,29 @@ interface LoaderProps {
   fullScreen?: boolean;
 }
 
+const baseStyle: CSSProperties = {
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+};
+
+const fullScreenStyle: CSSProperties = {
+  ...baseStyle,
+  minHeight: '100vh',
+};
+
+const inlineStyle: CSSProperties = {
+  ...baseStyle,
+  padding: '20px',
+};
+
 export function Loader({
   size = 80,
   color = '#34b115',
   fullScreen = false,
 }: LoaderProps) {
-  const wrapperStyle: CSSProperties = fullScreen
-    ? {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        minHeight: '100vh',
-      }
-    : {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '20px',
-      };
-
   return (
-    <div style={wrapperStyle}>
+    <div style={fullScreen ? fullScreenStyle : inlineStyle}>
       <Oval
         visible
         height={size}

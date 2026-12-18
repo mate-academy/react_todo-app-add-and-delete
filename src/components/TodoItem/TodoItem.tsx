@@ -7,11 +7,7 @@ type Props = {
   onDelete: (id: number) => Promise<boolean>;
 };
 
-export const TodoItem: React.FC<Props> = ({
-  todo,
-  isLoading,
-  onDelete,
-}) => {
+export const TodoItem: React.FC<Props> = ({ todo, isLoading, onDelete }) => {
   const { id, title, completed } = todo;
 
   return (
@@ -26,20 +22,25 @@ export const TodoItem: React.FC<Props> = ({
         />
       </label>
 
-        <>
-          <span
-            data-cy="TodoTitle"
-          className="todo__title"
-          >
-            {title}
-          </span>
+      <>
+        <span data-cy="TodoTitle" className="todo__title">
+          {title}
+        </span>
 
-          <button type="button" className="todo__remove" data-cy="TodoDelete"  onClick={() => onDelete(id)}>
-            ×
-          </button>
-        </>
+        <button
+          type="button"
+          className="todo__remove"
+          data-cy="TodoDelete"
+          onClick={() => onDelete(id)}
+        >
+          ×
+        </button>
+      </>
 
-      <div data-cy="TodoLoader" className={cn('modal overlay', { 'is-active': isLoading })}>
+      <div
+        data-cy="TodoLoader"
+        className={cn('modal overlay', { 'is-active': isLoading })}
+      >
         <div className="modal-background has-background-white-ter" />
         <div className="loader" />
       </div>

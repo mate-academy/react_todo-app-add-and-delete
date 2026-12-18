@@ -77,20 +77,6 @@ export const App: React.FC = () => {
   // #endregion
 
   // #region  DELETE
-  const handleDeleteTodo = async (todoID: number): Promise<boolean> => {
-    setErrorMessage('');
-
-    const isSuccess = await removeTodo(todoID);
-
-    if (isSuccess) {
-      inputRef.current?.focus();
-    } else {
-      setErrorMessage('Unable to delete a todo');
-    }
-
-    return isSuccess;
-  };
-
   const removeTodo = async (todoID: number): Promise<boolean> => {
     setLoadingIds(current => [...current, todoID]);
 
@@ -104,6 +90,20 @@ export const App: React.FC = () => {
     } finally {
       setLoadingIds(current => current.filter(id => id !== todoID));
     }
+  };
+
+  const handleDeleteTodo = async (todoID: number): Promise<boolean> => {
+    setErrorMessage('');
+
+    const isSuccess = await removeTodo(todoID);
+
+    if (isSuccess) {
+      inputRef.current?.focus();
+    } else {
+      setErrorMessage('Unable to delete a todo');
+    }
+
+    return isSuccess;
   };
 
   const handleClearCompleted = async () => {
