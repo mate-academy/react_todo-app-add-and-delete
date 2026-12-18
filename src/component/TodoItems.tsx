@@ -86,7 +86,7 @@ export const TodoItem: React.FC<Props> = ({
       data-cy="Todo"
       className={classNames('todo', { completed: todo.completed })}
     >
-      <label className="todoapp__toggle-all-lable">
+      <label className="todo__status-label" htmlFor={`todo-status-${todo.id}`}>
         <input
           id={`todo-status-${todo.id}`}
           data-cy="TodoStatus"
@@ -94,7 +94,7 @@ export const TodoItem: React.FC<Props> = ({
           className="todo__status"
           checked={todo.completed}
           onChange={() => onToggle(todo)}
-          aria-label={`Mark "${todo.title}" as ${todo.completed} ? 'active : 'completed`}
+          aria-label={`Mark "${todo.title}" as ${todo.completed ? 'active' : 'completed'}`}
         />
       </label>
 
