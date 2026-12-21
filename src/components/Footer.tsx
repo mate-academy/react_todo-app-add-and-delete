@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import classNames from 'classnames';
 import { Todo, Filter } from '../types/Todo';
 import { deleteTodo } from '../api/todos';
@@ -20,6 +20,9 @@ export const Footer: React.FC<Props> = ({
   setErrorMessage,
   setDeleteFinished,
 }) => {
+
+  const [isDeleting, setIsDeleting] = useState(false);
+
   return (
     <>
       {todos.length > 0 && (
@@ -69,9 +72,10 @@ export const Footer: React.FC<Props> = ({
             type="button"
             className="todoapp__clear-completed"
             data-cy="ClearCompletedButton"
-            disabled={!todos.some(todo => todo.completed)}
+            disabled={isDeleting || !todos.some(todo => todo.completed)}
             onClick={async () => {
               setDeleteFinished(false);
+              setIsDeleting(true)
               try {
                 const result = await Promise.allSettled(
                   todos
@@ -102,11 +106,23 @@ export const Footer: React.FC<Props> = ({
                 setErrorMessage('Unable to delete a todo');
               } finally {
                 setDeleteFinished(true);
+                setIsDeleting(false)
               }
             }}
           >
             Clear completed
           </button>
+
+          <div
+            data-cy="TodoLoader"
+            className={classNames('modal overlay', {
+              'is-active': isDeleting,
+            })}
+          >
+            <div className={'modal-background has-background-white-ter'} />
+            <div className="loader" />
+          </div>
+
         </footer>
       )}
     </>
