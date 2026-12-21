@@ -55,7 +55,7 @@ export const Header: React.FC<Props> = ({
             const allCompleted = todos.every(todo => todo.completed);
 
             setTodos(
-              todos.map(todo => ({
+              prev => prev.map(todo => ({
                 ...todo,
                 completed: !allCompleted,
               })),
@@ -89,7 +89,7 @@ export const Header: React.FC<Props> = ({
               completed: false,
             });
 
-            setTodos([...todos, createdTodo]);
+            setTodos(prev => [...prev, createdTodo]);
 
             setNewTodo('');
           } catch (error) {

@@ -31,7 +31,6 @@ export const TodoList: React.FC<Props> = ({
             <TodoItem
               key={todo.id}
               todo={todo}
-              todos={todos}
               setTodos={setTodos}
               isTemp={false}
               setErrorMessage={setErrorMessage}
@@ -45,7 +44,6 @@ export const TodoList: React.FC<Props> = ({
         <TodoItem
           key={tempTodo.id}
           todo={tempTodo}
-          todos={todos}
           setTodos={setTodos}
           isTemp={true}
           setErrorMessage={setErrorMessage}

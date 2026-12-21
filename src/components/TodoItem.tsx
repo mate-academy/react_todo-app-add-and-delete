@@ -5,7 +5,6 @@ import { deleteTodo } from '../api/todos';
 
 type Props = {
   todo: Todo;
-  todos: Todo[];
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
   isTemp: boolean;
   setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
@@ -14,7 +13,6 @@ type Props = {
 
 export const TodoItem: React.FC<Props> = ({
   todo,
-  todos,
   setTodos,
   isTemp,
   setErrorMessage,
@@ -52,7 +50,7 @@ export const TodoItem: React.FC<Props> = ({
           setIsDeleting(true);
           try {
             await deleteTodo(todo.id);
-            setTodos(todos.filter(t => t.id !== todo.id));
+            setTodos(prev => prev.filter(t => t.id !== todo.id));
           } catch (error) {
             setErrorMessage('Unable to delete a todo');
           } finally {
