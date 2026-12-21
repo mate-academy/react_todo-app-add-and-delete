@@ -54,8 +54,8 @@ export const Header: React.FC<Props> = ({
           onClick={() => {
             const allCompleted = todos.every(todo => todo.completed);
 
-            setTodos(
-              prev => prev.map(todo => ({
+            setTodos(prev =>
+              prev.map(todo => ({
                 ...todo,
                 completed: !allCompleted,
               })),

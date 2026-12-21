@@ -95,7 +95,9 @@ export const Footer: React.FC<Props> = ({
                   setErrorMessage('Unable to delete a todo');
                 }
 
-                setTodos(prev => prev.filter(todo => !deletedIds.includes(todo.id)));
+                setTodos(prev =>
+                  prev.filter(todo => !deletedIds.includes(todo.id)),
+                );
               } catch (error) {
                 setErrorMessage('Unable to delete a todo');
               } finally {
