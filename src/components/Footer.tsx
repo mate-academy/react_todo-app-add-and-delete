@@ -20,7 +20,6 @@ export const Footer: React.FC<Props> = ({
   setErrorMessage,
   setDeleteFinished,
 }) => {
-
   const [isDeleting, setIsDeleting] = useState(false);
 
   return (
@@ -75,7 +74,7 @@ export const Footer: React.FC<Props> = ({
             disabled={isDeleting || !todos.some(todo => todo.completed)}
             onClick={async () => {
               setDeleteFinished(false);
-              setIsDeleting(true)
+              setIsDeleting(true);
               try {
                 const result = await Promise.allSettled(
                   todos
@@ -106,7 +105,7 @@ export const Footer: React.FC<Props> = ({
                 setErrorMessage('Unable to delete a todo');
               } finally {
                 setDeleteFinished(true);
-                setIsDeleting(false)
+                setIsDeleting(false);
               }
             }}
           >
@@ -122,7 +121,6 @@ export const Footer: React.FC<Props> = ({
             <div className={'modal-background has-background-white-ter'} />
             <div className="loader" />
           </div>
-
         </footer>
       )}
     </>
