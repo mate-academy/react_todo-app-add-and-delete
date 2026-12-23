@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
 import { Todo, Filter } from '../types/Todo';
 import { deleteTodo } from '../api/todos';
@@ -7,9 +7,11 @@ type Props = {
   filter: Filter;
   setFilter: React.Dispatch<React.SetStateAction<Filter>>;
   todos: Todo[];
+  deletingIds: number[];
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
   setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
   setDeleteFinished: React.Dispatch<React.SetStateAction<boolean>>;
+  setdeletingIds: React.Dispatch<React.SetStateAction<number[]>>;
 };
 
 export const Footer: React.FC<Props> = ({
@@ -19,8 +21,9 @@ export const Footer: React.FC<Props> = ({
   setFilter,
   setErrorMessage,
   setDeleteFinished,
+  deletingIds,
+  setdeletingIds,
 }) => {
-  const [isDeleting, setIsDeleting] = useState(false);
 
   return (
     <>
@@ -71,22 +74,22 @@ export const Footer: React.FC<Props> = ({
             type="button"
             className="todoapp__clear-completed"
             data-cy="ClearCompletedButton"
-            disabled={isDeleting || !todos.some(todo => todo.completed)}
+            disabled={deletingIds.length > 0 || !todos.some(todo => todo.completed)}
             onClick={async () => {
               setDeleteFinished(false);
-              setIsDeleting(true);
+              const completedTodos = todos.filter(todo => todo.completed);
+              const ids = completedTodos.map(todo => todo.id);
+
+              setdeletingIds(ids);
+
               try {
                 const result = await Promise.allSettled(
-                  todos
-                    .filter(todo => todo.completed)
-                    .map(todo => deleteTodo(todo.id)),
+                  completedTodos.map(todo => deleteTodo(todo.id)),
                 );
 
                 const hasError = result.some(
                   item => item.status === 'rejected',
                 );
-
-                const completedTodos = todos.filter(todo => todo.completed);
 
                 const deletedIds = completedTodos
                   .filter((_, index) => {
@@ -105,22 +108,13 @@ export const Footer: React.FC<Props> = ({
                 setErrorMessage('Unable to delete a todo');
               } finally {
                 setDeleteFinished(true);
-                setIsDeleting(false);
+                setdeletingIds([]);
               }
             }}
           >
             Clear completed
           </button>
 
-          <div
-            data-cy="TodoLoader"
-            className={classNames('modal overlay', {
-              'is-active': isDeleting,
-            })}
-          >
-            <div className={'modal-background has-background-white-ter'} />
-            <div className="loader" />
-          </div>
         </footer>
       )}
     </>

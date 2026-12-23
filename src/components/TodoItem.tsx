@@ -9,6 +9,7 @@ type Props = {
   isTemp: boolean;
   setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
   setDeleteFinished: React.Dispatch<React.SetStateAction<boolean>>;
+  deletingIds: number[];
 };
 
 export const TodoItem: React.FC<Props> = ({
@@ -17,6 +18,7 @@ export const TodoItem: React.FC<Props> = ({
   isTemp,
   setErrorMessage,
   setDeleteFinished,
+  deletingIds,
 }) => {
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -66,7 +68,7 @@ export const TodoItem: React.FC<Props> = ({
       <div
         data-cy="TodoLoader"
         className={classNames('modal overlay', {
-          'is-active': isTemp || isDeleting,
+          'is-active': isTemp || isDeleting || deletingIds.includes(todo.id),
         })}
       >
         <div className={'modal-background has-background-white-ter'} />

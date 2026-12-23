@@ -8,6 +8,7 @@ type Props = {
   isLoading: boolean;
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
   tempTodo: Todo | null;
+  deletingIds: number[];
   setErrorMessage: React.Dispatch<React.SetStateAction<string>>;
   setDeleteFinished: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -20,6 +21,7 @@ export const TodoList: React.FC<Props> = ({
   tempTodo,
   setErrorMessage,
   setDeleteFinished,
+  deletingIds,
 }) => {
   return (
     <section className="todoapp__main" data-cy="TodoList">
@@ -35,6 +37,7 @@ export const TodoList: React.FC<Props> = ({
               isTemp={false}
               setErrorMessage={setErrorMessage}
               setDeleteFinished={setDeleteFinished}
+              deletingIds={deletingIds}
             />
           );
         })
@@ -48,6 +51,7 @@ export const TodoList: React.FC<Props> = ({
           isTemp={true}
           setErrorMessage={setErrorMessage}
           setDeleteFinished={setDeleteFinished}
+          deletingIds={deletingIds}
         />
       )}
     </section>

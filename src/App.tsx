@@ -19,6 +19,7 @@ export const App: React.FC = () => {
   const [isAdding, setIsAdding] = useState(false);
   const [tempTodo, setTempTodo] = useState<Todo | null>(null);
   const [deleteFinished, setDeleteFinished] = useState(false);
+  const [deletingIds, setdeletingIds] = useState<number[]>([]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -87,6 +88,7 @@ export const App: React.FC = () => {
           tempTodo={tempTodo}
           setErrorMessage={setErrorMessage}
           setDeleteFinished={setDeleteFinished}
+          deletingIds={deletingIds}
         />
 
         <Footer
@@ -96,6 +98,8 @@ export const App: React.FC = () => {
           setFilter={setFilter}
           setErrorMessage={setErrorMessage}
           setDeleteFinished={setDeleteFinished}
+          deletingIds={deletingIds}
+          setdeletingIds={setdeletingIds}
         />
       </div>
 
