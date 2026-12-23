@@ -24,7 +24,6 @@ export const Footer: React.FC<Props> = ({
   deletingIds,
   setdeletingIds,
 }) => {
-
   return (
     <>
       {todos.length > 0 && (
@@ -74,7 +73,9 @@ export const Footer: React.FC<Props> = ({
             type="button"
             className="todoapp__clear-completed"
             data-cy="ClearCompletedButton"
-            disabled={deletingIds.length > 0 || !todos.some(todo => todo.completed)}
+            disabled={
+              deletingIds.length > 0 || !todos.some(todo => todo.completed)
+            }
             onClick={async () => {
               setDeleteFinished(false);
               const completedTodos = todos.filter(todo => todo.completed);
@@ -114,7 +115,6 @@ export const Footer: React.FC<Props> = ({
           >
             Clear completed
           </button>
-
         </footer>
       )}
     </>
