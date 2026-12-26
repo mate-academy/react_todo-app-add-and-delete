@@ -219,10 +219,7 @@ export const App: React.FC = () => {
                   ×
                 </button>
 
-                <div
-                  data-cy="TodoLoader"
-                  className="modal overlay is-active"
-                >
+                <div data-cy="TodoLoader" className="modal overlay is-active">
                   {/* eslint-disable-next-line max-len */}
                   <div className="modal-background has-background-white-ter" />
                   <div className="loader" />
