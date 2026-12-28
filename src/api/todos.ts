@@ -15,4 +15,6 @@ export const deleteTodo = (todoId: number) => {
   return client.delete(`/todos/${todoId}`);
 };
 
-// Add more methods here
+export const updateTodo = (todoId: number, data: Partial<Omit<Todo, 'id'>>) => {
+  return client.patch<Todo>(`/todos/${todoId}`, data);
+};

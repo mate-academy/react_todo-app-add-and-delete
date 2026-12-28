@@ -2,7 +2,13 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 import React, { useState, useEffect, useRef } from 'react';
 import { UserWarning } from './UserWarning';
-import { USER_ID, getTodos, deleteTodo, createTodo } from './api/todos';
+import {
+  USER_ID,
+  getTodos,
+  deleteTodo,
+  createTodo,
+  updateTodo,
+} from './api/todos';
 import { Todo } from './types/Todo';
 import { ErrorMessage } from './types/ErrorMessage';
 
@@ -17,6 +23,8 @@ export const App: React.FC = () => {
   const [loadingIds, setLoadingIds] = useState<number[]>([]);
   const [title, setTitle] = useState('');
   const [tempTodo, setTempTodo] = useState<Todo | null>(null);
+  const [editingTodo, setEditingTodo] = useState<number | null>(null);
+  const [editingTitle, setEditingTitle] = useState<string>('');
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -60,8 +68,27 @@ export const App: React.FC = () => {
       });
   };
 
+  const handleToggle = (todo: Todo) => {
+    setLoadingIds(prev => [...prev, todo.id]);
+
+    updateTodo(todo.id, { completed: !todo.completed })
+      .then(updatedTodo => {
+        setTodos(prev =>
+          prev.map(item => (item.id === updatedTodo.id ? updatedTodo : item)),
+        );
+      })
+      .catch(() => {
+        setErrorMessage(ErrorMessage.UpdateTodo);
+      })
+      .finally(() => {
+        setLoadingIds(prev => prev.filter(id => id !== todo.id));
+      });
+  };
+
   const activeTodos = todos.filter(todo => !todo.completed).length;
   const completedTodos = todos.filter(todo => todo.completed);
+  const isAllCompleted =
+    todos.length > 0 && todos.every(todo => todo.completed);
 
   const visibleTodos = todos.filter(todo => {
     switch (filter) {
@@ -94,6 +121,7 @@ export const App: React.FC = () => {
     }
 
     setErrorMessage(ErrorMessage.None);
+
     setTempTodo({
       id: 0,
       title: trimmedTitle,
@@ -121,6 +149,55 @@ export const App: React.FC = () => {
       });
   };
 
+  const handleToggleAll = () => {
+    if (isAllCompleted) {
+      todos.forEach(todo => handleToggle(todo));
+    } else {
+      todos.filter(todo => !todo.completed).forEach(todo => handleToggle(todo));
+    }
+  };
+
+  const handleStartEditing = (todo: Todo) => {
+    setEditingTodo(todo.id);
+    setEditingTitle(todo.title);
+  };
+
+  const handleSave = (todo: Todo) => {
+    const trimmedTitle = editingTitle.trim();
+
+    if (trimmedTitle === todo.title) {
+      return setEditingTodo(null);
+    }
+
+    if (!trimmedTitle) {
+      return handleDelete(todo.id);
+    }
+
+    setLoadingIds(prev => [...prev, todo.id]);
+
+    updateTodo(todo.id, { title: trimmedTitle })
+      .then(updatedTodo => {
+        setTodos(prevTodos =>
+          prevTodos.map(item =>
+            item.id === updatedTodo.id ? updatedTodo : item,
+          ),
+        );
+        setEditingTodo(null);
+      })
+      .catch(() => {
+        setErrorMessage(ErrorMessage.UpdateTodo);
+      })
+      .finally(() => {
+        setLoadingIds(prev => prev.filter(id => id !== todo.id));
+      });
+  };
+
+  const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      setEditingTodo(null);
+    }
+  };
+
   if (!USER_ID) {
     return <UserWarning />;
   }
@@ -131,12 +208,14 @@ export const App: React.FC = () => {
 
       <div className="todoapp__content">
         <header className="todoapp__header">
-          {/* this button should have `active` class only if all todos are completed */}
-          <button
-            type="button"
-            className="todoapp__toggle-all active"
-            data-cy="ToggleAllButton"
-          />
+          {todos.length > 0 && (
+            <button
+              type="button"
+              className={`todoapp__toggle-all ${isAllCompleted ? 'active' : ''}`}
+              data-cy="ToggleAllButton"
+              onClick={handleToggleAll}
+            />
+          )}
 
           <form onSubmit={handleSubmit}>
             <input
@@ -166,22 +245,48 @@ export const App: React.FC = () => {
                     type="checkbox"
                     className="todo__status"
                     checked={todo.completed}
-                    readOnly
+                    onChange={() => handleToggle(todo)}
                   />
                 </label>
 
-                <span data-cy="TodoTitle" className="todo__title">
-                  {todo.title}
-                </span>
+                {editingTodo === todo.id ? (
+                  <form
+                    onSubmit={event => {
+                      event.preventDefault();
+                      handleSave(todo);
+                    }}
+                  >
+                    <input
+                      data-cy="TodoTitleField"
+                      type="text"
+                      className="todo__title-field"
+                      value={editingTitle}
+                      onKeyUp={handleKeyUp}
+                      onBlur={() => handleSave(todo)}
+                      onChange={event => setEditingTitle(event.target.value)}
+                      autoFocus
+                    />
+                  </form>
+                ) : (
+                  <>
+                    <span
+                      data-cy="TodoTitle"
+                      className="todo__title"
+                      onDoubleClick={() => handleStartEditing(todo)}
+                    >
+                      {todo.title}
+                    </span>
 
-                <button
-                  type="button"
-                  className="todo__remove"
-                  data-cy="TodoDelete"
-                  onClick={() => handleDelete(todo.id)}
-                >
-                  ×
-                </button>
+                    <button
+                      type="button"
+                      className="todo__remove"
+                      data-cy="TodoDelete"
+                      onClick={() => handleDelete(todo.id)}
+                    >
+                      ×
+                    </button>
+                  </>
+                )}
 
                 <div
                   data-cy="TodoLoader"
