@@ -1,12 +1,24 @@
-import { memo } from 'react';
+import { memo, type Dispatch, type SetStateAction } from 'react';
 import { Todo as TodoType } from '../../types/Todo';
 import classNames from 'classnames';
+import { TodoLoader } from '../TodoLoader';
+import { ErrorValues } from '../../types/ErrorValues';
 
 type Props = {
   todo: TodoType;
+  isLoading: boolean;
+  setErrorText: (errorText: ErrorValues) => void;
+  setTodos: Dispatch<SetStateAction<TodoType[]>>;
+  deleteTodo: (id: number) => void;
+  deletedIds: number[];
 };
 
-export const Todo = memo(function Todo({ todo }: Props) {
+export const Todo = memo(function Todo({
+  todo,
+  isLoading,
+  deleteTodo,
+  deletedIds,
+}: Props) {
   return (
     <div
       data-cy="Todo"
@@ -27,14 +39,21 @@ export const Todo = memo(function Todo({ todo }: Props) {
         {todo.title}
       </span>
 
-      <button type="button" className="todo__remove" data-cy="TodoDelete">
+      <button
+        type="button"
+        className="todo__remove"
+        onClick={() => {
+          deleteTodo(todo.id);
+        }}
+        data-cy="TodoDelete"
+      >
         ×
       </button>
 
-      <div data-cy="TodoLoader" className={classNames('modal overlay')}>
-        <div className="modal-background has-background-white-ter " />
-        <div className="loader" />
-      </div>
+      <TodoLoader
+        isLoading={isLoading}
+        isDeleting={deletedIds.includes(todo.id)}
+      />
     </div>
   );
 });

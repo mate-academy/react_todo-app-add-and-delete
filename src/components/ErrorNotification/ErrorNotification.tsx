@@ -1,9 +1,10 @@
 import classNames from 'classnames';
 import { memo } from 'react';
+import { ErrorValues } from '../../types/ErrorValues';
 
 type Props = {
-  errorText: string;
-  setErrorText: (erorr: string) => void;
+  errorText: ErrorValues;
+  setErrorText: (erorr: ErrorValues) => void;
 };
 
 export const ErrorNotification = memo(function ErrorNotification(props: Props) {
@@ -18,7 +19,7 @@ export const ErrorNotification = memo(function ErrorNotification(props: Props) {
       <button
         data-cy="HideErrorButton"
         type="button"
-        onClick={() => props.setErrorText('')}
+        onClick={() => props.setErrorText(ErrorValues.clearError)}
         className="delete"
       />
       {props.errorText}

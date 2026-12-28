@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import { ErrorValues } from '../types/ErrorValues';
 
 type Props = {
-  errorText: string;
-  setErrorText: (errorText: string) => void;
+  errorText: ErrorValues;
+  setErrorText: (errorText: ErrorValues) => void;
 };
 
 export const useErrorDismiss = ({ errorText, setErrorText }: Props) => {
@@ -12,7 +13,7 @@ export const useErrorDismiss = ({ errorText, setErrorText }: Props) => {
     }
 
     const errorClear = setTimeout(() => {
-      setErrorText('');
+      setErrorText(ErrorValues.clearError);
     }, 3000);
 
     return () => clearTimeout(errorClear);
