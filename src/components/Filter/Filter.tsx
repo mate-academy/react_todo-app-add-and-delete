@@ -11,52 +11,29 @@ export const Filter = memo(function Filter({
   setFilterValue,
   filterValue,
 }: Props) {
+  const filters: FilterValues[] = ['All', 'Active', 'Completed'];
+
   return (
     <nav className="filter" data-cy="Filter">
-      <a
-        href="#/"
-        className={classNames('filter__link', {
-          selected: filterValue === 'All',
-        })}
-        onClick={event => {
-          event.preventDefault();
+      {filters.map(filter => {
+        return (
+          <a
+            key={filter}
+            href="#/"
+            className={classNames('filter__link', {
+              selected: filterValue === filter,
+            })}
+            onClick={event => {
+              event.preventDefault();
 
-          setFilterValue('All');
-        }}
-        data-cy="FilterLinkAll"
-      >
-        All
-      </a>
-
-      <a
-        onClick={event => {
-          event.preventDefault();
-
-          setFilterValue('Active');
-        }}
-        href="#/active"
-        className={classNames('filter__link', {
-          selected: filterValue === 'Active',
-        })}
-        data-cy="FilterLinkActive"
-      >
-        Active
-      </a>
-
-      <a
-        onClick={event => {
-          event.preventDefault();
-
-          setFilterValue('Completed');
-        }}
-        href="#/completed"
-        className={classNames('filter__link', {
-          selected: filterValue === 'Completed',
-        })}
-        data-cy="FilterLinkCompleted"
-      >
-        Completed
-      </a>
+              setFilterValue(filter);
+            }}
+            data-cy={`FilterLink${filter}`}
+          >
+            {filter}
+          </a>
+        );
+      })}
     </nav>
   );
 });
