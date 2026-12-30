@@ -32,7 +32,8 @@ export const NewTodoField = memo(function NewTodoField({
   }, [isLoading, isDeleting, deletedIds]);
 
   const formSubmit = useCallback(
-    (value: string) => {
+    (value: string, event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
       if (value.length === 0) {
         setErrorText(ErrorValues.titleError);
 
@@ -63,12 +64,7 @@ export const NewTodoField = memo(function NewTodoField({
   );
 
   return (
-    <form
-      onSubmit={event => {
-        event.preventDefault();
-        formSubmit(fieldValue.trim());
-      }}
-    >
+    <form onSubmit={event => formSubmit(fieldValue.trim(), event)}>
       <input
         value={fieldValue}
         data-cy="NewTodoField"
