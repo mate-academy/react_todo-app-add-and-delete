@@ -81,6 +81,7 @@ export const Footer: React.FC<Props> = ({
               const completedTodos = todos.filter(todo => todo.completed);
               const ids = completedTodos.map(todo => todo.id);
 
+              setErrorMessage('')
               setdeletingIds(ids);
 
               try {
