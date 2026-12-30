@@ -74,7 +74,7 @@ export const Header: React.FC<Props> = ({
             return;
           }
 
-          setErrorMessage('') 
+          setErrorMessage('');
           setIsAdding(true);
           setTempTodo({
             id: 0,

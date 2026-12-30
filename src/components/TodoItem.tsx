@@ -48,7 +48,7 @@ export const TodoItem: React.FC<Props> = ({
         className="todo__remove"
         data-cy="TodoDelete"
         onClick={async () => {
-          setErrorMessage('') 
+          setErrorMessage('');
           setDeleteFinished(false);
           setIsDeleting(true);
           try {
