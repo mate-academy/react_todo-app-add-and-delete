@@ -1,8 +1,12 @@
-import { Todo } from '../types/Todo';
+﻿import { Todo } from '../types/Todo';
 import { FilterValues } from '../types/FilterValues';
 import { useMemo, useState } from 'react';
 
-export const useTodoFilter = (todos: Todo[]) => {
+export const useTodoFilter = (todos: Todo[]): {
+  filteredTodos: Todo[];
+  filterValue: FilterValues;
+  setFilterValue: React.Dispatch<React.SetStateAction<FilterValues>>;
+} => {
   const [filterValue, setFilterValue] = useState<FilterValues>('All');
 
   const filteredTodos = useMemo(() => {

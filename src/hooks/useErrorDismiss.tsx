@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { ErrorValues } from '../types/ErrorValues';
 
 type Props = {
@@ -6,7 +6,7 @@ type Props = {
   setErrorText: (errorText: ErrorValues) => void;
 };
 
-export const useErrorDismiss = ({ errorText, setErrorText }: Props) => {
+export const useErrorDismiss = ({ errorText, setErrorText }: Props): void => {
   useEffect(() => {
     if (!errorText) {
       return;

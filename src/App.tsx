@@ -1,6 +1,6 @@
-/* eslint-disable jsx-a11y/label-has-associated-control */
+﻿/* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import { USER_ID } from './api/todos';
+import { USER_ID } from './utils/constants';
 import { TodoList } from './components/TodoList';
 import { Footer } from './components/Footer';
 import { ErrorNotification } from './components/ErrorNotification';
@@ -65,20 +65,15 @@ export const App: React.FC = () => {
           <TodoList
             deleteTodo={deleteTodo}
             deletedIds={deletedIds}
-            // setDeletedIds={setDeletedIds}
             todos={tempTodo ? [...filteredTodos, tempTodo] : filteredTodos}
             isLoading={isLoading}
-            setErrorText={setErrorText}
-            setTodos={setTodos}
           />
         )}
 
         {todos.length > 0 && (
           <Footer
             deleteTodo={deleteTodo}
-            setErrorText={setErrorText}
             todos={todos}
-            setTodos={setTodos}
             setFilterValue={setFilterValue}
             filterValue={filterValue}
             todosCounter={todosCounter}

@@ -1,5 +1,6 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { postTodos, USER_ID } from '../../api/todos';
+﻿import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { postTodos } from '../../api/todos';
+import { USER_ID } from '../../utils/constants';
 import { Todo } from '../../types/Todo';
 import { ErrorValues } from '../../types/ErrorValues';
 
@@ -21,7 +22,7 @@ export const NewTodoField = memo(function NewTodoField({
   setIsLoading,
   isDeleting,
   deletedIds,
-}: Props) {
+}: Props): React.JSX.Element {
   const [fieldValue, setFieldValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -32,7 +33,7 @@ export const NewTodoField = memo(function NewTodoField({
   }, [isLoading, isDeleting, deletedIds]);
 
   const formSubmit = useCallback(
-    (value: string, event: React.FormEvent<HTMLFormElement>) => {
+    (value: string, event: React.FormEvent<HTMLFormElement>): void => {
       event.preventDefault();
       if (value.length === 0) {
         setErrorText(ErrorValues.titleError);

@@ -1,17 +1,24 @@
-import { useEffect, useState } from 'react';
-import { getTodos } from '../api/todos';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { Todo } from '../types/Todo';
 import { ErrorValues } from '../types/ErrorValues';
-import { deleteTodos } from '../api/todos';
+import { deleteTodos, getTodos } from '../api/todos';
 
-export const useTodos = () => {
+export const useTodos = (): {
+  todos: Todo[];
+  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+  errorText: ErrorValues;
+  setErrorText: React.Dispatch<React.SetStateAction<ErrorValues>>;
+  deleteTodo: (id: number) => Promise<void>;
+  deletedIds: number[];
+  setDeletedIds: React.Dispatch<React.SetStateAction<number[]>>;
+} => {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [deletedIds, setDeletedIds] = useState<number[]>([]);
   const [errorText, setErrorText] = useState<ErrorValues>(
     ErrorValues.clearError,
   );
 
-  const deleteTodo = (id: number) => {
+  const deleteTodo = useCallback((id: number) => {
     setDeletedIds((prevIds: number[]) => {
       return [...prevIds, id];
     });
@@ -32,7 +39,7 @@ export const useTodos = () => {
           return prevIds.filter(currId => currId !== id);
         });
       });
-  };
+  }, []);
 
   useEffect(() => {
     getTodos()

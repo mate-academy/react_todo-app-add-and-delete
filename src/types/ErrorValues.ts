@@ -1,4 +1,4 @@
-export enum ErrorValues {
+﻿export enum ErrorValues {
   clearError = '',
   titleError = 'Title should not be empty',
   loadError = 'Unable to load todos',

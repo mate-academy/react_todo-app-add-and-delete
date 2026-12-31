@@ -1,14 +1,11 @@
-import { memo, type Dispatch, type SetStateAction } from 'react';
+﻿import { memo } from 'react';
 import { Todo as TodoType } from '../../types/Todo';
 import classNames from 'classnames';
 import { TodoLoader } from '../TodoLoader';
-import { ErrorValues } from '../../types/ErrorValues';
 
 type Props = {
   todo: TodoType;
   isLoading: boolean;
-  setErrorText: (errorText: ErrorValues) => void;
-  setTodos: Dispatch<SetStateAction<TodoType[]>>;
   deleteTodo: (id: number) => void;
   deletedIds: number[];
 };
@@ -18,21 +15,21 @@ export const Todo = memo(function Todo({
   isLoading,
   deleteTodo,
   deletedIds,
-}: Props) {
+}: Props): React.JSX.Element {
   return (
     <div
       data-cy="Todo"
       className={classNames('todo', { completed: todo.completed })}
     >
-      <label className="todo__status-label" htmlFor="todoStatus">
+      <label className="todo__status-label" htmlFor={`todoStatus-${todo.id}`}>
         <input
-          id="todoStatus"
+          id={`todoStatus-${todo.id}`}
           data-cy="TodoStatus"
           type="checkbox"
           className="todo__status"
           checked={todo.completed}
-        />{' '}
-        {}
+        />
+        {''}
       </label>
 
       <span data-cy="TodoTitle" className="todo__title">
@@ -47,7 +44,7 @@ export const Todo = memo(function Todo({
         }}
         data-cy="TodoDelete"
       >
-        ×
+        Г—
       </button>
 
       <TodoLoader

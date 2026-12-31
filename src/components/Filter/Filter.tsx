@@ -1,22 +1,17 @@
-import { memo, useCallback } from 'react';
+﻿import { memo, useCallback } from 'react';
 import { FilterValues } from '../../types/FilterValues';
 import classNames from 'classnames';
+import { FILTERS } from '../../utils/constants';
 
 type Props = {
   setFilterValue: (filterValue: FilterValues) => void;
   filterValue: FilterValues;
 };
 
-export const FILTERS: { value: FilterValues; href: string }[] = [
-  { value: 'All', href: '#/' },
-  { value: 'Active', href: '#/active' },
-  { value: 'Completed', href: '#/completed' },
-];
-
 export const Filter = memo(function Filter({
   setFilterValue,
   filterValue,
-}: Props) {
+}: Props): React.JSX.Element {
   const handleFilterClick = useCallback(
     (value: FilterValues) => (event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault();

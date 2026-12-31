@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-const BASE_URL = 'https://mate.academy/students-api';
+﻿import { BASE_URL } from './constants';
 
 // returns a promise resolved after a given delay
-function wait(delay: number) {
+function wait(delay: number): Promise<void> {
   return new Promise(resolve => {
     setTimeout(resolve, delay);
   });
@@ -11,14 +10,14 @@ function wait(delay: number) {
 // To have autocompletion and avoid mistypes
 type RequestMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 
-function request<T>(
+function request<TResponse, TData = unknown>(
   url: string,
   method: RequestMethod = 'GET',
-  data: any = null, // we can send any data to the server
-): Promise<T> {
+  data?: TData,
+): Promise<TResponse> {
   const options: RequestInit = { method };
 
-  if (data) {
+  if (data !== undefined) {
     // We add body and Content-Type only for the requests with data
     options.body = JSON.stringify(data);
     options.headers = {
@@ -39,8 +38,10 @@ function request<T>(
 }
 
 export const client = {
-  get: <T>(url: string) => request<T>(url),
-  post: <T>(url: string, data: any) => request<T>(url, 'POST', data),
-  patch: <T>(url: string, data: any) => request<T>(url, 'PATCH', data),
-  delete: (url: string) => request(url, 'DELETE'),
+  get: <T>(url: string): Promise<T> => request<T>(url),
+  post: <TResponse, TData = unknown>(url: string, data: TData): Promise<TResponse> =>
+    request<TResponse, TData>(url, 'POST', data),
+  patch: <TResponse, TData = unknown>(url: string, data: TData): Promise<TResponse> =>
+    request<TResponse, TData>(url, 'PATCH', data),
+  delete: (url: string): Promise<unknown> => request<unknown>(url, 'DELETE'),
 };

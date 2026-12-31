@@ -1,4 +1,4 @@
-import classNames from 'classnames';
+﻿import classNames from 'classnames';
 import { memo } from 'react';
 import { ErrorValues } from '../../types/ErrorValues';
 
@@ -7,7 +7,9 @@ type Props = {
   setErrorText: (erorr: ErrorValues) => void;
 };
 
-export const ErrorNotification = memo(function ErrorNotification(props: Props) {
+export const ErrorNotification = memo(function ErrorNotification(
+  props: Props,
+): React.JSX.Element {
   return (
     <div
       data-cy="ErrorNotification"

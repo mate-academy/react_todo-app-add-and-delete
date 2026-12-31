@@ -1,4 +1,4 @@
-import classNames from 'classnames';
+﻿import classNames from 'classnames';
 import { memo } from 'react';
 
 type Props = {
@@ -9,7 +9,7 @@ type Props = {
 export const TodoLoader = memo(function TodoLoader({
   isLoading,
   isDeleting,
-}: Props) {
+}: Props): React.JSX.Element {
   return (
     <div
       data-cy="TodoLoader"

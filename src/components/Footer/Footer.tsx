@@ -1,17 +1,14 @@
-import { Dispatch, memo, SetStateAction } from 'react';
+﻿import { Dispatch, memo, SetStateAction } from 'react';
 import { Filter } from '../Filter';
 import { FilterValues } from '../../types/FilterValues';
 import { Todo } from '../../types/Todo';
-import { ErrorValues } from '../../types/ErrorValues';
 
 type Props = {
   setFilterValue: (filterValue: FilterValues) => void;
   filterValue: FilterValues;
   todosCounter: number;
-  setTodos: Dispatch<SetStateAction<Todo[]>>;
   setDeletedIds: Dispatch<SetStateAction<number[]>>;
   todos: Todo[];
-  setErrorText: (errorText: ErrorValues) => void;
   isDeleting: boolean;
   setIsDeleting: (isDeleting: boolean) => void;
   deleteTodo: (id: number) => Promise<void>;
@@ -25,8 +22,8 @@ export const Footer = memo(function Footer({
   todos,
   isDeleting,
   setIsDeleting,
-}: Props) {
-  function clearCompleted() {
+}: Props): React.JSX.Element {
+  function clearCompleted(): void {
     setIsDeleting(true);
     const completedTodos = todos.filter(todo => todo.completed);
 

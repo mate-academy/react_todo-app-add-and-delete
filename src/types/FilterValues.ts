@@ -1,1 +1,1 @@
-export type FilterValues = 'Active' | 'All' | 'Completed';
+﻿export type FilterValues = 'Active' | 'All' | 'Completed';
