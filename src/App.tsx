@@ -1,26 +1,90 @@
-/* eslint-disable max-len */
+﻿/* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React from 'react';
-import { UserWarning } from './UserWarning';
-
-const USER_ID = 0;
+import { USER_ID } from './utils/constants';
+import { TodoList } from './components/TodoList';
+import { Footer } from './components/Footer';
+import { ErrorNotification } from './components/ErrorNotification';
+import { NewTodoField } from './components/NewTodoField';
+import classNames from 'classnames';
+import { useTodoFilter } from './hooks/useTodoFilter';
+import { useErrorDismiss } from './hooks/useErrorDismiss';
+import { useTodos } from './hooks/useTodos';
+import { UserWarning } from './components/userWarning.tsx';
+import { useState } from 'react';
+import { Todo } from './types/Todo';
 
 export const App: React.FC = () => {
+  const {
+    setTodos,
+    todos,
+    errorText,
+    setErrorText,
+    deleteTodo,
+    deletedIds,
+    setDeletedIds,
+  } = useTodos();
+  const { filteredTodos, filterValue, setFilterValue } = useTodoFilter(todos);
+  const [tempTodo, setTempTodo] = useState<Todo | null>();
+  const todosCounter = todos.filter((todo: Todo) => !todo.completed).length;
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useErrorDismiss({ errorText, setErrorText });
+
   if (!USER_ID) {
     return <UserWarning />;
   }
 
   return (
-    <section className="section container">
-      <p className="title is-4">
-        Copy all you need from the prev task:
-        <br />
-        <a href="https://github.com/mate-academy/react_todo-app-loading-todos#react-todo-app-load-todos">
-          React Todo App - Load Todos
-        </a>
-      </p>
+    <div className="todoapp">
+      <h1 className="todoapp__title">todos</h1>
 
-      <p className="subtitle">Styles are already copied</p>
-    </section>
+      <div className="todoapp__content">
+        <header className="todoapp__header">
+          <button
+            type="button"
+            className={classNames('todoapp__toggle-all', {
+              active:
+                filteredTodos.length ===
+                filteredTodos.filter(todo => todo.completed).length,
+            })}
+            data-cy="ToggleAllButton"
+          />
+
+          <NewTodoField
+            deletedIds={deletedIds}
+            isDeleting={isDeleting}
+            setErrorText={setErrorText}
+            setTempTodo={setTempTodo}
+            setTodos={setTodos}
+            isLoading={isLoading}
+            setIsLoading={setIsLoading}
+          />
+        </header>
+        {(filteredTodos.length > 0 || tempTodo) && (
+          <TodoList
+            deleteTodo={deleteTodo}
+            deletedIds={deletedIds}
+            todos={tempTodo ? [...filteredTodos, tempTodo] : filteredTodos}
+            isLoading={isLoading}
+          />
+        )}
+
+        {todos.length > 0 && (
+          <Footer
+            deleteTodo={deleteTodo}
+            todos={todos}
+            setFilterValue={setFilterValue}
+            filterValue={filterValue}
+            todosCounter={todosCounter}
+            setDeletedIds={setDeletedIds}
+            isDeleting={isDeleting}
+            setIsDeleting={setIsDeleting}
+          />
+        )}
+      </div>
+
+      <ErrorNotification errorText={errorText} setErrorText={setErrorText} />
+    </div>
   );
 };
